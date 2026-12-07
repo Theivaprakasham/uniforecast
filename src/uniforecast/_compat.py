@@ -47,7 +47,7 @@ def to_pandas_df(df: Any) -> pd.DataFrame:
         ) from exc
     try:
         return cast(pd.DataFrame, nw_df.to_pandas().copy())
-    except ModuleNotFoundError:
+    except ImportError:
         # Fallback when pyarrow is not installed alongside polars
         return pd.DataFrame(nw_df.to_dict(as_series=False))
 
@@ -60,7 +60,7 @@ def from_pandas_df(df: pd.DataFrame, backend: str = "pandas") -> Any:
         pl = require_optional_dependency("polars", extra="polars", purpose="Polars output")
         try:
             return pl.from_pandas(df)
-        except ModuleNotFoundError:
+        except ImportError:
             return pl.DataFrame(df.to_dict(orient="list"))
     raise DataValidationError(f"Unknown backend '{backend}'. Expected 'pandas' or 'polars'.")
 
