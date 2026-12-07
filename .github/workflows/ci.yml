@@ -34,7 +34,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv sync --locked --group dev --extra gbdt --python "${{ matrix.python-version }}"
+      - run: uv venv --python "${{ matrix.python-version }}"
+      - name: Install package and test dependencies
+        run: uv pip install ".[gbdt,polars]" "pytest>=8.2" "pytest-cov>=5"
       - name: Install CPU PyTorch for neural model tests
         run: uv pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2"
       - run: uv run --no-sync --python "${{ matrix.python-version }}" pytest --cov=uniforecast --cov-report=term-missing -v
