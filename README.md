@@ -3,6 +3,9 @@
 Train and compare time-series forecasts in Python. Use the same chronological splits to compare a seasonal baseline with a regression model, evaluate errors during peaks, and check how often observations fall within a prediction interval.
 
 [![CI](https://github.com/Theivaprakasham/uniforecast/actions/workflows/ci.yml/badge.svg)](https://github.com/Theivaprakasham/uniforecast/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/uniforecast)](https://pypi.org/project/uniforecast/)
+[![Python versions](https://img.shields.io/pypi/pyversions/uniforecast)](https://pypi.org/project/uniforecast/)
+[![License](https://img.shields.io/github/license/Theivaprakasham/uniforecast)](https://github.com/Theivaprakasham/uniforecast/blob/main/LICENSE)
 
 ## Installation
 
