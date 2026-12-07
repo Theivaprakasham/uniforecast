@@ -9,7 +9,7 @@ We use `uv` for deterministic dependency and environment management:
 ```bash
 git clone https://github.com/Theivaprakasham/uniforecast.git
 cd uniforecast
-uv sync --group dev --extra torch
+uv sync --group dev --extra gbdt --extra torch
 ```
 
 ## Verification Checks
@@ -20,7 +20,7 @@ Before opening a pull request, ensure all checks pass:
 uv run ruff check src tests examples
 uv run ruff format --check src tests examples
 uv run mypy src/uniforecast
-uv run --extra torch pytest --cov=uniforecast -v
+uv run --extra gbdt --extra torch pytest --cov=uniforecast -v
 ```
 
 ## Adding a New Model or Adapter
