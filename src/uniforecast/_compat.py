@@ -61,7 +61,9 @@ def from_pandas_df(df: pd.DataFrame, backend: str = "pandas") -> Any:
         try:
             return pl.from_pandas(df)
         except ImportError:
-            return pl.DataFrame(df.to_dict(orient="list"))
+            # Polars accepts None for nulls in Python sequences, including missing timestamps.
+            values = df.astype(object).where(df.notna(), None)
+            return pl.DataFrame(values.to_dict(orient="list"), infer_schema_length=None)
     raise DataValidationError(f"Unknown backend '{backend}'. Expected 'pandas' or 'polars'.")
 
 
