@@ -1,0 +1,5 @@
+unique_id,region,store_size
+series_0,north,100.0
+series_1,south,125.0
+series_2,east,150.0
+series_3,west,175.0

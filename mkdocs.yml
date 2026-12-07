@@ -1,0 +1,20 @@
+site_name: uniforecast
+site_description: Unified, leakage-safe time-series forecasting, calibration, benchmarking, and publication plotting.
+repo_url: https://github.com/Theivaprakasham/uniforecast
+theme:
+  name: material
+  palette:
+    primary: indigo
+    accent: teal
+plugins:
+  - search
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Notebooks & Datasets: notebooks.md
+  - Strategies & Covariates: strategies_and_covariates.md
+  - Calibration: calibration.md
+  - Metrics & Peaks: metrics_and_peaks.md
+  - AutoML & Benchmarking: automl_and_benchmarking.md
+  - Publication Plotting: plotting_guide.md
+  - Contributing: contributing.md
